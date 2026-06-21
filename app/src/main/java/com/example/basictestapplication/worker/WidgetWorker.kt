@@ -49,8 +49,13 @@ class WidgetWorker @AssistedInject constructor(
         val newValue = Random.nextInt().toString()
         Timber.d("Updating widget $newValue")
         glanceDataProvider.saveText(newValue)
-        GlanceDataStoreWidget().updateAll(context)
+        updateWidget(context)
         Timber.d("Updated widget")
         return Result.success()
+    }
+
+    /** Extracted for testability — delegates to Android Glance API. */
+    internal suspend fun updateWidget(context: Context) {
+        GlanceDataStoreWidget().updateAll(context)
     }
 }
